@@ -1,0 +1,4 @@
+epoll epoll X=1
+uring uring GEARS_IO_URING_MULTISHOT=true GEARS_IO_URING_EAGER=true
+uring-ring uring GEARS_IO_URING_MULTISHOT=true GEARS_IO_URING_EAGER=false
+uring-noms uring GEARS_IO_URING_MULTISHOT=false GEARS_IO_URING_EAGER=true

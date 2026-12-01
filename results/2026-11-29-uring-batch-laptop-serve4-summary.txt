@@ -1,0 +1,18 @@
+
+## 1 worker(s): median us per round trip (min-max), multishot on | off
+| scenario | ms true eager true | ms true eager false | ms true eager adaptive | ms false eager true | ms false eager false | ms false eager adaptive |
+| tcp-concurrent | 22.22 (20.0-23.4) | - | - | - | - | - |
+| tcp-concurrent-serve | 19.23 (18.2-21.3) | - | - | - | - | - |
+| tcp-concurrent-serve4 | 19.20 (19.0-21.4) | - | - | - | - | - |
+| unix-concurrent | 10.42 (9.0-10.8) | - | - | - | - | - |
+| unix-concurrent-serve | 9.20 (8.3-9.8) | - | - | - | - | - |
+| unix-concurrent-serve4 | 9.41 (7.9-9.9) | - | - | - | - | - |
+
+## 4 worker(s): median us per round trip (min-max), multishot on | off
+| scenario | ms true eager true | ms true eager false | ms true eager adaptive | ms false eager true | ms false eager false | ms false eager adaptive |
+| tcp-concurrent | 7.81 (7.6-8.0) | - | - | - | - | - |
+| tcp-concurrent-serve | 11.55 (11.2-12.5) | - | - | - | - | - |
+| tcp-concurrent-serve4 | 9.13 (6.4-12.4) | - | - | - | - | - |
+| unix-concurrent | 3.87 (3.8-4.4) | - | - | - | - | - |
+| unix-concurrent-serve | 5.23 (5.0-5.5) | - | - | - | - | - |
+| unix-concurrent-serve4 | 3.79 (3.7-4.3) | - | - | - | - | - |

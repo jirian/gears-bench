@@ -1,0 +1,16 @@
+
+## 4w: median us per round trip (min-max), n per cell
+| scenario | uring | uring-ring | epoll |
+|---|---:|---:|---:|
+| tcp-concurrent | 18.59 (18.1-18.7) | 13.48 (12.8-15.4) | 15.43 (15.4-17.7) |
+| tcp-concurrent-serve4 | 22.14 (21.1-22.4) | 17.79 (16.1-25.7) | 19.97 (16.4-20.4) |
+| unix-concurrent | 13.61 (11.5-13.8) | 10.83 (9.6-13.2) | 12.53 (12.0-14.1) |
+| unix-concurrent-serve4 | 14.59 (14.2-18.5) | 11.72 (10.3-13.5) | 14.90 (12.5-15.0) |
+
+## 4w pin: median us per round trip (min-max), n per cell
+| scenario | uring | uring-ring | epoll |
+|---|---:|---:|---:|
+| tcp-concurrent | 18.06 (17.5-18.3) | 13.62 (12.5-14.1) | 16.27 (15.6-16.9) |
+| tcp-concurrent-serve4 | 16.64 (14.4-17.1) | 13.89 (11.0-14.4) | 14.54 (12.8-15.4) |
+| unix-concurrent | 12.82 (10.8-13.8) | 10.45 (9.1-11.5) | 12.03 (11.4-12.9) |
+| unix-concurrent-serve4 | 11.88 (11.1-11.9) | 9.98 (9.9-10.4) | 8.71 (8.5-10.7) |

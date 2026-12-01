@@ -19,6 +19,7 @@ Linux only: the runs are pinned to cores with `taskset`, and the native builds r
 | `http-bench/loadgen` | A closed-loop HTTP/1.1 load generator over raw sockets: requests per second and latency percentiles. |
 | `perf/` | `profile.sh` profiles a server under load (user-space `perf`, last calls via `-j any_call`); `callers.py` summarises it. |
 | `results/` | Every run: the table (`.txt`), its data (`.json`) and the log of its rounds (`.log`), named by date. |
+| `uring-batch/` | The scripts of the 2026-11-29 io_uring experiments: `matrix.sh` and `matrix3.sh` run the CapBench binary over configurations in turns, `sweep4.sh` the connection and message-size sweep, `summarize*.py` the tables, `configs*.txt` the configurations. |
 | `results/perf-*/` | Each profile's CPU split over 5 s (`split.txt`), its load (`load.txt`) and, for two, the flat symbol profile (`flat_all.tsv`); the recordings themselves stay local. |
 
 ## Running
@@ -59,6 +60,18 @@ the commit before it for *no spin*) and `results/2026-11-18-http.{txt,json}` (th
 `7f50fe77`, and the builds it was measured against). The HTTP run was cut off after 3 of its 5 rounds, so rounds 4 and
 5 were run separately (`2026-11-18-http-b.log`) and both logs were merged by `merge_http_logs.py`. Earlier runs are
 kept beside them. Which gears commit each of the other builds came from was not recorded.
+
+The report's Section 3.8 (multishot receives, and the plain system call tried before the ring) comes from
+`results/2026-11-29-uring-batch-*`, measured on a port of the backend to Jamie Thompson's reworked runtime (gears
+branch `experiment/uring-batch`, commits `4a6303fe` to `e1fe7de2`) with his CapBench, `--backend uring` or `epoll`:
+- `-laptop.txt` and `-laptop-serve4.txt`, on the laptop above, 5 runs, each configuration in a process of its own,
+  not pinned to cores. The columns are run, workers, multishot (`GEARS_IO_URING_MULTISHOT`), first try
+  (`GEARS_IO_URING_EAGER`: `true`, `false` for every op to the ring, `adaptive`), scenario and µs a round trip.
+- `-laptop-counts.txt`, the same with `GEARS_IO_URING_COUNT`: `io_uring_enter` calls and plain system calls tried.
+- `-vm.txt` (5 runs) and `-vm-c8`, `-vm-c512`, `-vm-m4k` (3 runs: 8 and 512 connections, 4 KiB messages), on an
+  8-vCPU QEMU virtual machine under Linux 6.12. The columns are run, workers, placement (`pin` is `GEARS_POOL_PIN`),
+  configuration (`configs3.txt`), scenario and µs a round trip.
+- `-summary.txt` beside each, its medians and ranges.
 
 Absolute paths in the recorded commands and logs were rewritten relative to this directory before publishing; nothing
 else in the results was changed.

@@ -10,6 +10,7 @@
 !/http-bench/
 /http-bench/*.bin
 !/perf/
+!/uring-batch/
 !/results/
 /results/*
 !/results/*.txt
