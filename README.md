@@ -76,7 +76,7 @@ branch `experiment/uring-batch`, commits `4a6303fe` to `e1fe7de2`) with his CapB
 The report's comparison of io_uring with `epoll` on one runtime (its Figure 5.2) comes from
 `results/2026-11-22-capbench-uring-epoll.txt`: Jamie Thompson's CapBench on the port of the backend to his reworked
 runtime (gears branch `uring-multishot-receive`, commit `cce22f1b`), on the laptop above under Linux 7.3, three rounds,
-not pinned to cores, each configuration in a process of its own. The columns are configuration (`multi`: io_uring with
+each configuration in a process of its own; whether they were pinned to cores, and the load, were not recorded. The columns are configuration (`multi`: io_uring with
 multishot receives, `off`: without, `epoll`), workers, scenario and µs per operation.
 
 Absolute paths in the recorded commands and logs were rewritten relative to this directory before publishing; nothing
