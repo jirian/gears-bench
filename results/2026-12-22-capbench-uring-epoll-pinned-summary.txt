@@ -1,0 +1,37 @@
+multi: faster 22/60, clearly faster 14, clearly slower 26
+  w1 (1.515,pipe-pingpong) (1.349,pipe-concurrent) (0.837,pipe-stream) (1.099,tcp-pingpong) (1.053,tcp-concurrent) (1.029,tcp-stream) (1.167,tcp-connect) (1.056,tcp-realistic) (1.090,tcp-realistic-bulk) (1.057,tcp-realistic-gather) (1.006,work-realistic) (1.046,unix-pingpong) (1.018,unix-concurrent) (1.042,unix-stream) (1.261,unix-connect) (1.301,udp-pingpong) (1.240,udp-concurrent) (1.572,udp-connected) (1.320,udg-pingpong) (1.196,udg-concurrent) (1.397,fifo-pingpong) (0.809,file-read) (0.622,file-write) (0.798,file-concurrent) (1.157,file-open) (0.949,blocking) (1.189,blocking-concurrent) (0.999,resolve) (0.618,timer-zero) (0.988,timers)
+  w2 (0.798,pipe-pingpong) (1.263,pipe-concurrent) (0.780,pipe-stream) (1.060,tcp-pingpong) (1.088,tcp-concurrent) (0.985,tcp-stream) (1.146,tcp-connect) (1.048,tcp-realistic) (1.021,tcp-realistic-bulk) (1.040,tcp-realistic-gather) (0.982,work-realistic) (1.059,unix-pingpong) (1.072,unix-concurrent) (0.995,unix-stream) (1.196,unix-connect) (1.338,udp-pingpong) (1.209,udp-concurrent) (0.940,udp-connected) (0.913,udg-pingpong) (1.073,udg-concurrent) (0.848,fifo-pingpong) (0.817,file-read) (0.621,file-write) (0.866,file-concurrent) (1.143,file-open) (0.936,blocking) (1.547,blocking-concurrent) (1.007,resolve) (0.686,timer-zero) (0.909,timers)
+off: faster 19/60, clearly faster 15, clearly slower 29
+  w1 (1.528,pipe-pingpong) (1.396,pipe-concurrent) (0.871,pipe-stream) (1.390,tcp-pingpong) (1.208,tcp-concurrent) (1.063,tcp-stream) (1.187,tcp-connect) (1.210,tcp-realistic) (1.115,tcp-realistic-bulk) (1.109,tcp-realistic-gather) (1.039,work-realistic) (1.417,unix-pingpong) (1.295,unix-concurrent) (1.004,unix-stream) (1.223,unix-connect) (1.319,udp-pingpong) (1.245,udp-concurrent) (1.563,udp-connected) (1.299,udg-pingpong) (1.213,udg-concurrent) (1.348,fifo-pingpong) (0.812,file-read) (0.624,file-write) (0.856,file-concurrent) (1.169,file-open) (0.931,blocking) (1.239,blocking-concurrent) (1.035,resolve) (0.658,timer-zero) (0.975,timers)
+  w2 (0.634,pipe-pingpong) (1.303,pipe-concurrent) (0.873,pipe-stream) (1.310,tcp-pingpong) (1.276,tcp-concurrent) (1.013,tcp-stream) (1.036,tcp-connect) (1.199,tcp-realistic) (1.032,tcp-realistic-bulk) (1.034,tcp-realistic-gather) (0.938,work-realistic) (1.382,unix-pingpong) (1.265,unix-concurrent) (1.002,unix-stream) (1.148,unix-connect) (1.277,udp-pingpong) (1.206,udp-concurrent) (0.939,udp-connected) (0.864,udg-pingpong) (1.086,udg-concurrent) (0.885,fifo-pingpong) (0.822,file-read) (0.620,file-write) (0.865,file-concurrent) (1.149,file-open) (0.951,blocking) (1.588,blocking-concurrent) (1.014,resolve) (0.639,timer-zero) (0.908,timers)
+scenario                 multi1     off1   epoll1   multi2     off2   epoll2
+pipe-pingpong             5.745    5.794    3.791    5.441    4.320    6.817
+pipe-concurrent           4.805    4.974    3.562    2.856    2.946    2.261
+pipe-stream              11.777   12.255   14.078   11.470   12.831   14.701
+tcp-pingpong             11.851   14.987   10.780   11.821   14.612   11.154
+tcp-concurrent           10.158   11.657    9.649    5.939    6.963    5.457
+tcp-stream               11.208   11.571   10.889   11.353   11.679   11.525
+tcp-connect              58.749   59.762   50.349   59.788   54.028   52.155
+tcp-realistic            15.485   17.735   14.659    8.705    9.958    8.305
+tcp-realistic-bulk        4.612    4.718    4.231    2.473    2.500    2.422
+tcp-realistic-gather      4.586    4.813    4.340    2.573    2.556    2.473
+work-realistic            3.188    3.293    3.170    3.400    3.248    3.462
+unix-pingpong             5.680    7.696    5.432    5.919    7.723    5.589
+unix-concurrent           5.208    6.624    5.117    3.104    3.662    2.896
+unix-stream              10.814   10.417   10.380   10.786   10.867   10.843
+unix-connect             25.671   24.904   20.364   26.081   25.028   21.800
+udp-pingpong             17.383   17.619   13.362   18.293   17.464   13.675
+udp-concurrent           13.298   13.357   10.727    7.540    7.522    6.239
+udp-connected            14.239   14.156    9.058   14.258   14.240   15.165
+udg-pingpong             15.242   15.001   11.548   16.324   15.438   17.872
+udg-concurrent           12.427   12.600   10.389    7.093    7.179    6.613
+fifo-pingpong             5.989    5.778    4.287    5.883    6.137    6.937
+file-read                 3.718    3.729    4.593    3.845    3.869    4.709
+file-write                5.174    5.192    8.319    5.283    5.270    8.503
+file-concurrent           1.395    1.496    1.748    1.685    1.683    1.946
+file-open                12.401   12.526   10.716   12.972   13.038   11.350
+blocking                  3.894    3.819    4.103    3.915    3.980    4.184
+blocking-concurrent       1.558    1.623    1.310    1.819    1.867    1.176
+resolve                   0.714    0.740    0.715    0.728    0.733    0.723
+timer-zero                0.964    1.026    1.559    1.055    0.983    1.539
+timers                    1.102    1.087    1.115    1.057    1.056    1.163

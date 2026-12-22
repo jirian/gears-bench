@@ -79,6 +79,13 @@ runtime (gears branch `uring-multishot-receive`, commit `cce22f1b`), on the lapt
 each configuration in a process of its own; whether they were pinned to cores, and the load, were not recorded. The columns are configuration (`multi`: io_uring with
 multishot receives, `off`: without, `epoll`), workers, scenario and µs per operation.
 
+`results/2026-12-22-capbench-uring-epoll-pinned.txt` repeats it on the pull request's final version (lampepfl/gears#225,
+commit `d890cead`), on the same laptop under Linux 7.3.4: five rounds, the three configurations taking turns within each
+round, every process pinned with `taskset -c 2,3`, the same binary throughout (`ioCapBenchNative/nativeLink`, release-fast),
+multishot turned off with `GEARS_IO_URING_MULTISHOT=false`. Its columns are round, then as above; the `.log` has the load
+after each round, and `-summary.txt` the ratio of each median over io_uring to its median over `epoll`, the count of cells
+faster, and of cells where every round of one beat every round of the other, then the medians.
+
 Absolute paths in the recorded commands and logs were rewritten relative to this directory before publishing; nothing
 else in the results was changed.
 
