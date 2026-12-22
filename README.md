@@ -81,7 +81,8 @@ multishot receives, `off`: without, `epoll`), workers, scenario and µs per oper
 
 `results/2026-12-22-capbench-uring-epoll-pinned.txt` repeats it on the pull request's final version (lampepfl/gears#225,
 commit `d890cead`), on the same laptop under Linux 7.3.4: five rounds, the three configurations taking turns within each
-round, every process pinned with `taskset -c 2,3`, the same binary throughout (`ioCapBenchNative/nativeLink`, release-fast),
+round, every process pinned with `taskset -c 2,3`, the same binary throughout (`ioCapBenchNative/nativeLink` with `SCALA_NATIVE_NIGHTLY=1`, so Scala Native
+`0.5.14-20261207-f155e33-SNAPSHOT`, release-fast, Immix, no LTO; liburing 2.15),
 multishot turned off with `GEARS_IO_URING_MULTISHOT=false`. Its columns are round, then as above; the `.log` has the load
 after each round, and `-summary.txt` the ratio of each median over io_uring to its median over `epoll`, the count of cells
 faster, and of cells where every round of one beat every round of the other, then the medians.
